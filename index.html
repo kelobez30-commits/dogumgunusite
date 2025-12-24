@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedi Temalı Doğum Günü Kartı</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Açık mavi arka plan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            width: 400px;
+            height: 600px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            z-index: 2; /* içerik page-bg'nin üstünde olsun */
+        }
+        /* Arka plan için hafif tek görüntü (opsiyonel) */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(180deg, rgba(255,240,245,0.6), rgba(240,255,250,0.6));
+            opacity: 1;
+            z-index: 0;
+        }
+
+        /* Arka plan GIF konteyneri: dekoratif ve kartı büyükçe kaplayacak şekilde ayarlandı */
+        .bg-gifs {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: visible; /* GIF'ler kart sınırlarını taşsın, ama .card overflow:hidden ise kesilecek */
+        }
+        .bg-gif {
+            position: absolute;
+            width: 70%; /* kart içindeki GIF'leri daha iyi oturtmak için genişlik */
+            max-width: 720px;
+            height: auto;
+            object-fit: cover;
+            opacity: 1; /* artık saydam değil */
+            transform-origin: center;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.08));
+            animation: float-large 12s ease-in-out infinite;
+        }
+        /* Farklı konumlarda yumuşak hareketler için delay ve farklı hızlar kullanıyoruz */
+        .g1{left:-20%;top:-20%;animation-duration:14s}
+        .g2{right:-10%;top:-10%;animation-duration:12s;animation-delay:1s}
+        .g3{left:-30%;bottom:-15%;animation-duration:16s;animation-delay:2s}
+        .g4{right:-25%;bottom:-25%;animation-duration:18s;animation-delay:.5s}
+        .g5{left:10%;top:40%;animation-duration:15s;animation-delay:3s;opacity:0.12}
+
+        @keyframes float-large{
+            0%{transform: translateY(0) translateX(0) rotate(-4deg)}
+            50%{transform: translateY(-18px) translateX(12px) rotate(4deg)}
+            100%{transform: translateY(0) translateX(0) rotate(-4deg)}
+        }
+
+        /* Sayfa arka plan GIF'leri - 2x2 ızgara olarak tüm sayfanın arkasını kaplar */
+        .page-bg-gifs{
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -3; /* tüm içeriklerin arkasında kalsın */
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 0;
+        }
+        /* Her bir quad hücresi ekranın çeyreğini kaplar; background-size:cover ile tam oturur */
+        .page-bg-quad{
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 1;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+        /* Z-index ile derinlik verilebilir; tümü içeriklerin arkasında kalacak */
+        .pg1{z-index:-6}
+        .pg2{z-index:-5}
+        .pg3{z-index:-4}
+        .pg4{z-index:-3}
+
+        h1 {
+            color: #ff69b4; /* Pembe renk */
+            font-size: 2em;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        p {
+            font-size: 1.2em;
+            color: #333;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        .cat-emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .message {
+            background-color: #fffacd; /* Açık sarı kutu */
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Erişilebilirlik: hareket azaltma */
+        @media (prefers-reduced-motion: reduce){
+            .bg-gif{animation:none!important;opacity:0.12}
+        }
+    </style>
+</head>
+    <body>
+    <!-- Sayfa geneli arka plan GIF'leri (tüm sayfanın arkasında görünür) -->
+    <div class="page-bg-gifs" aria-hidden="true">
+        <!-- 4 eşit parçaya bölünmüş arka plan: üst-sol, üst-sağ, alt-sol, alt-sağ -->
+        <div class="page-bg-quad pg1" style="background-image: url('https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif')" aria-hidden="true"></div>
+        <div class="page-bg-quad pg2" style="background-image: url('https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif')" aria-hidden="true"></div>
+        <div class="page-bg-quad pg3" style="background-image: url('https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif')" aria-hidden="true"></div>
+        <div class="page-bg-quad pg4" style="background-image: url('https://media.giphy.com/media/OmK8lulOMQ9XO/giphy.gif')" aria-hidden="true"></div>
+    </div>
+
+    <div class="card">
+        <!-- Dekoratif arka plan GIF'leri: URL'leri istediğiniz GIF'lerle değiştirin -->
+        <div class="bg-gifs" aria-hidden="true">
+            <!-- Büyük, dekoratif GIF'ler: URL'leri kendi GIF'lerinizle değiştirin veya assets klasörüne koyun -->
+            <img class="bg-gif g1" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="" aria-hidden="true">
+            <img class="bg-gif g2" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="" aria-hidden="true">
+            <img class="bg-gif g3" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="" aria-hidden="true">
+            <img class="bg-gif g4" src="https://media.giphy.com/media/OmK8lulOMQ9XO/giphy.gif" alt="" aria-hidden="true">
+            <img class="bg-gif g5" src="https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif" alt="" aria-hidden="true">
+        </div>
+        <h1>İYİKİ DOĞDUN!💓💞💗💖🎉</h1>
+        <div class="cat-emoji">🐱</div>
+        <div class="message">
+            <p>Sevgili Nehir,</p>
+            <p>Kediler gibi tatlı ve sevimli bir doğum günün olsun! Bol kedili ve metalli bir yıl dilerim. Bu özel günde, kedi gibi mutlu ol. İnci ile beraber neşeli güzel yıllar geçirmen dileğiyle.  🐾</p>
+            <p>Sevgilerimle,</p>
+            <p>Mamican</p>
+        </div>
+        <div class="footer">
+            Kedi temalı bir sürpriz! 😺
+        </div>
+    </div>
+</body>
+</html>
